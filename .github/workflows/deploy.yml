@@ -1,16 +1,14 @@
 name: Dynamic Tag & Manual Workflow
 
 on:
-  # Git tag push edildiğinde tetiklenir
   push:
     tags:
       - '*disk*'
       - '*publish*'
-  # GitHub Actions arayüzünden elle seçim yapabilmek için
   workflow_dispatch:
     inputs:
       action_type:
-        description: 'Çalıştırılacak işlemi seçin'
+        description: 'Calistirilacak islemi secin'
         required: true
         default: 'publish'
         type: choice
@@ -26,24 +24,20 @@ jobs:
       - name: Check out repository code
         uses: actions/checkout@v4
 
-      # 1. Senaryo: Tag veya seçim 'disk' içeriyorsa C: dizinini listele
-      - name: List C: Drive Contents
+      - name: List C Drive Contents
         if: ${{ contains(github.ref, 'disk') || inputs.action_type == 'disk' }}
         shell: powershell
         run: |
           Write-Host "=== C: Diski Dosya ve Klasor Listesi ===" -ForegroundColor Cyan
           Get-ChildItem -Path "C:\" | Select-Object Name, Length, LastWriteTime | Format-Table -AutoSize
 
-      # 2. Senaryo: Tag veya seçim 'publish' içeriyorsa HTML dosyalarını kopyala
       - name: Publish HTML Files to C Drive
         if: ${{ contains(github.ref, 'publish') || inputs.action_type == 'publish' }}
         shell: powershell
         run: |
           $destination = "C:\my-web-app"
-
           if (!(Test-Path -Path $destination)) {
               New-Item -ItemType Directory -Path $destination -Force
           }
-
           Copy-Item -Path "*.html" -Destination $destination -Force
           Write-Host "HTML dosyalari basariyla $destination dizinine aktarildi." -ForegroundColor Green
