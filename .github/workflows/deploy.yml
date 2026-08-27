@@ -28,15 +28,15 @@ jobs:
 
       # 1. Senaryo: Tag veya seçim 'disk' içeriyorsa C: dizinini listele
       - name: List C: Drive Contents
-        if: contains(github.ref, 'disk') || github.event.inputs.action_type == 'disk'
+        if: ${{ contains(github.ref, 'disk') || inputs.action_type == 'disk' }}
         shell: powershell
         run: |
-          Write-Host "=== C: Diski Dosya ve Klasör Listesi ===" -ForegroundColor Cyan
+          Write-Host "=== C: Diski Dosya ve Klasor Listesi ===" -ForegroundColor Cyan
           Get-ChildItem -Path "C:\" | Select-Object Name, Length, LastWriteTime | Format-Table -AutoSize
 
       # 2. Senaryo: Tag veya seçim 'publish' içeriyorsa HTML dosyalarını kopyala
       - name: Publish HTML Files to C Drive
-        if: contains(github.ref, 'publish') || github.event.inputs.action_type == 'publish'
+        if: ${{ contains(github.ref, 'publish') || inputs.action_type == 'publish' }}
         shell: powershell
         run: |
           $destination = "C:\my-web-app"
