@@ -1,7 +1,7 @@
 name: Deploy HTML to Server
 
 on:
-  push:
+  push:   
     branches:
       - main # veya master (varsayılan dalınızın adı)
 
