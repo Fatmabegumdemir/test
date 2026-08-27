@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Örnek Site | Modern Web Tasarım</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container">
+      <a href="#" class="logo">ÖrnekSite</a>
+      <ul class="nav-links">
+        <li><a href="#anasayfa">Ana Sayfa</a></li>
+        <li><a href="#hakkimizda">Hakkımızda</a></li>
+        <li><a href="#hizmetler">Hizmetler</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Menüyü aç">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="anasayfa" class="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-content">
+        <span class="badge">Hoş Geldiniz</span>
+        <h1>Modern ve şık bir <span class="gradient-text">örnek web sitesi</span></h1>
+        <p class="hero-desc">
+          HTML, CSS ve biraz JavaScript ile oluşturulmuş, tamamen responsive bir başlangıç şablonu.
+          Kendi projenize kolayca uyarlayabilirsiniz.
+        </p>
+        <div class="hero-actions">
+          <a href="#hizmetler" class="btn btn-primary">Keşfet</a>
+          <a href="#iletisim" class="btn btn-outline">İletişime Geç</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="hakkimizda" class="section about">
+      <div class="container">
+        <div class="section-header">
+          <h2>Hakkımızda</h2>
+          <p>Basit, anlaşılır ve etkileyici web deneyimleri tasarlıyoruz.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card">
+            <div class="icon">🎯</div>
+            <h3>Odaklı Tasarım</h3>
+            <p>Kullanıcı deneyimini ön planda tutan, temiz ve modern arayüzler.</p>
+          </div>
+          <div class="about-card">
+            <div class="icon">📱</div>
+            <h3>Responsive</h3>
+            <p>Mobil, tablet ve masaüstünde mükemmel görünüm.</p>
+          </div>
+          <div class="about-card">
+            <div class="icon">⚡</div>
+            <h3>Hızlı & Hafif</h3>
+            <p>Harici kütüphane olmadan, hızlı yüklenen saf HTML/CSS.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hizmetler" class="section services">
+      <div class="container">
+        <div class="section-header">
+          <h2>Hizmetler</h2>
+          <p>İhtiyacınıza uygun çözümler sunuyoruz.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <h3>Web Tasarım</h3>
+            <p>Markanıza özel, profesyonel web sayfaları tasarlıyoruz.</p>
+            <a href="#" class="link">Detaylı bilgi →</a>
+          </article>
+          <article class="service-card featured">
+            <span class="featured-badge">Popüler</span>
+            <h3>Frontend Geliştirme</h3>
+            <p>Modern HTML5, CSS3 ve JavaScript ile interaktif uygulamalar.</p>
+            <a href="#" class="link">Detaylı bilgi →</a>
+          </article>
+          <article class="service-card">
+            <h3>Danışmanlık</h3>
+            <p>Projeniz için en doğru teknoloji ve mimariyi birlikte belirleriz.</p>
+            <a href="#" class="link">Detaylı bilgi →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim" class="section contact">
+      <div class="container contact-wrapper">
+        <div class="contact-info">
+          <h2>İletişim</h2>
+          <p>Bir sorunuz mu var? Bize ulaşın, en kısa sürede dönüş yapalım.</p>
+          <ul class="contact-list">
+            <li>📧 info@orneksite.com</li>
+            <li>📞 +90 (212) 555 00 00</li>
+            <li>📍 İstanbul, Türkiye</li>
+          </ul>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Ad Soyad</label>
+            <input type="text" id="name" name="name" placeholder="Adınız Soyadınız" required>
+          </div>
+          <div class="form-group">
+            <label for="email">E-posta</label>
+            <input type="email" id="email" name="email" placeholder="ornek@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Mesaj</label>
+            <textarea id="message" name="message" rows="4" placeholder="Mesajınızı yazın..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Gönder</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 ÖrnekSite. Tüm hakları saklıdır.</p>
+      <div class="footer-links">
+        <a href="#">Gizlilik</a>
+        <a href="#">Kullanım Koşulları</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
