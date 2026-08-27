@@ -1,43 +1,26 @@
-name: Dynamic Tag & Manual Workflow
+name: Deploy to Server from Deneme Branch
 
 on:
   push:
-    tags:
-      - '*disk*'
-      - '*publish*'
-  workflow_dispatch:
-    inputs:
-      action_type:
-        description: 'Calistirilacak islemi secin'
-        required: true
-        default: 'publish'
-        type: choice
-        options:
-          - publish
-          - disk
+    branches:
+      - deneme
 
 jobs:
-  manage-runner:
+  deploy:
     runs-on: [self-hosted, Windows, X64]
 
     steps:
       - name: Check out repository code
         uses: actions/checkout@v4
 
-      - name: List C Drive Contents
-        if: ${{ contains(github.ref, 'disk') || inputs.action_type == 'disk' }}
-        shell: powershell
-        run: |
-          Write-Host "=== C: Diski Dosya ve Klasor Listesi ===" -ForegroundColor Cyan
-          Get-ChildItem -Path "C:\" | Select-Object Name, Length, LastWriteTime | Format-Table -AutoSize
-
       - name: Publish HTML Files to C Drive
-        if: ${{ contains(github.ref, 'publish') || inputs.action_type == 'publish' }}
         shell: powershell
         run: |
           $destination = "C:\my-web-app"
+
           if (!(Test-Path -Path $destination)) {
               New-Item -ItemType Directory -Path $destination -Force
           }
+
           Copy-Item -Path "*.html" -Destination $destination -Force
           Write-Host "HTML dosyalari basariyla $destination dizinine aktarildi." -ForegroundColor Green
