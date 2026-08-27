@@ -1,30 +1,49 @@
-name: Deploy HTML to Server
+name: Dynamic Tag & Manual Workflow
 
 on:
-  push:   
-    branches:
-      - main # veya master (varsayılan dalınızın adı)
+  # Git tag push edildiğinde tetiklenir
+  push:
+    tags:
+      - '*disk*'
+      - '*publish*'
+  # GitHub Actions arayüzünden elle seçim yapabilmek için
+  workflow_dispatch:
+    inputs:
+      action_type:
+        description: 'Çalıştırılacak işlemi seçin'
+        required: true
+        default: 'publish'
+        type: choice
+        options:
+          - publish
+          - disk
 
 jobs:
-  deploy:
+  manage-runner:
     runs-on: [self-hosted, Windows, X64]
 
     steps:
       - name: Check out repository code
         uses: actions/checkout@v4
 
-      - name: Deploy files to C Drive
+      # 1. Senaryo: Tag veya seçim 'disk' içeriyorsa C: dizinini listele
+      - name: List C: Drive Contents
+        if: contains(github.ref, 'disk') || github.event.inputs.action_type == 'disk'
         shell: powershell
         run: |
-          # Hedef klasör yolunu belirleyin (örn: C:\my-web-app veya C:\inetpub\wwwroot)
+          Write-Host "=== C: Diski Dosya ve Klasör Listesi ===" -ForegroundColor Cyan
+          Get-ChildItem -Path "C:\" | Select-Object Name, Length, LastWriteTime | Format-Table -AutoSize
+
+      # 2. Senaryo: Tag veya seçim 'publish' içeriyorsa HTML dosyalarını kopyala
+      - name: Publish HTML Files to C Drive
+        if: contains(github.ref, 'publish') || github.event.inputs.action_type == 'publish'
+        shell: powershell
+        run: |
           $destination = "C:\my-web-app"
 
-          # Hedef klasör yoksa oluştur
           if (!(Test-Path -Path $destination)) {
               New-Item -ItemType Directory -Path $destination -Force
           }
 
-          # Projedeki tüm HTML dosyalarını (veya index.html dosyasını) hedefe kopyala
           Copy-Item -Path "*.html" -Destination $destination -Force
-
-          Write-Host "Deployment completed successfully to $destination"
+          Write-Host "HTML dosyalari basariyla $destination dizinine aktarildi." -ForegroundColor Green
