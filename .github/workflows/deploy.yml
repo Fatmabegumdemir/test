@@ -1,0 +1,30 @@
+name: Deploy HTML to Server
+
+on:
+  push:
+    branches:
+      - main # veya master (varsayılan dalınızın adı)
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, Windows, X64]
+
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+
+      - name: Deploy files to C Drive
+        shell: powershell
+        run: |
+          # Hedef klasör yolunu belirleyin (örn: C:\my-web-app veya C:\inetpub\wwwroot)
+          $destination = "C:\my-web-app"
+
+          # Hedef klasör yoksa oluştur
+          if (!(Test-Path -Path $destination)) {
+              New-Item -ItemType Directory -Path $destination -Force
+          }
+
+          # Projedeki tüm HTML dosyalarını (veya index.html dosyasını) hedefe kopyala
+          Copy-Item -Path "*.html" -Destination $destination -Force
+
+          Write-Host "Deployment completed successfully to $destination"
